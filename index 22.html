@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وصّل المهنة باللبس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky1: #8be9fd;
+    --sky2: #d6f5ff;
+    --hill1: #a8e6cf;
+    --hill2: #88d8b0;
+    --card: #ffffff;
+    --ink: #2d1e4a;
+    --accent: #ff6b6b;
+    --accent-dark: #d94848;
+    --blue: #4dabf7;
+    --blue-dark: #2b8a3e;
+    --ok: #51cf66;
+    --ok-dark: #2f9e44;
+    --sel: #ffe066;
+    --sel-dark: #f08c00;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Cairo', Tahoma, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 70%, var(--hill1) 70%, var(--hill2) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+  /* غيوم متحركة في الخلفية */
+  .cloud {
+    position: fixed;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 50px;
+    z-index: 0;
+    pointer-events: none;
+    animation: floatCloud linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .c1 { width: 100px; height: 34px; top: 8%; left: -120px; animation-duration: 28s; }
+  .c1::before { width: 46px; height: 46px; top: -22px; left: 16px; }
+  .c1::after { width: 34px; height: 34px; top: -14px; right: 16px; }
+
+  .c2 { width: 130px; height: 42px; top: 20%; left: -150px; animation-duration: 38s; animation-delay: 8s; opacity: 0.7; }
+  .c2::before { width: 58px; height: 58px; top: -28px; left: 22px; }
+  .c2::after { width: 42px; height: 42px; top: -18px; right: 20px; }
+
+  @keyframes floatCloud {
+    from { transform: translateX(-160px); }
+    to { transform: translateX(calc(100vw + 180px)); }
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    padding: 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-box {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 28px;
+    padding: 10px 16px;
+    box-shadow: 0 8px 0 rgba(45, 30, 74, 0.12);
+    border: 4px solid #fff;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 900;
+    color: #ff595e;
+    text-shadow: 1px 2px 0 #ffe066;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 22px;
+    font-weight: 900;
+    font-size: 19px;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+    border: 3px solid #ffd43b;
+  }
+
+  .badge-score {
+    background: #fff3bf;
+    color: #e67700;
+    padding: 4px 14px;
+    border-radius: 99px;
+  }
+
+  .badge-left {
+    background: #e7f5ff;
+    color: #1971c2;
+    padding: 4px 14px;
+    border-radius: 99px;
+  }
+
+  .msg {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 21px;
+    font-weight: 800;
+    color: #5f3dc4;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.06);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .col-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 6px;
+    border-radius: 16px;
+    color: #fff;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+  }
+  .col-title.prof { background: #4dabf7; }
+  .col-title.cloth { background: #ff922b; }
+
+  .c {
+    border: 4px solid #fff;
+    border-radius: 26px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: inherit;
+    padding: 10px 6px;
+    font-size: 46px;
+    line-height: 1.1;
+    box-shadow: 0 7px 0 #ced4da;
+    cursor: pointer;
+    min-height: 100px;
+    transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.15s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .c:active {
+    transform: translateY(4px);
+    box-shadow: 0 3px 0 #ced4da;
+  }
+
+  .c small {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 4px;
+    color: #495057;
+  }
+
+  .c.sel {
+    background: var(--sel);
+    border-color: #fcc419;
+    box-shadow: 0 7px 0 var(--sel-dark);
+    transform: scale(1.06);
+  }
+
+  .c.done {
+    background: var(--ok);
+    border-color: #b2f2bb;
+    box-shadow: 0 7px 0 var(--ok-dark);
+    color: #fff;
+    pointer-events: none;
+    animation: pop 0.5s ease;
+  }
+  .c.done small { color: #fff; }
+
+  .c.bad {
+    animation: shake 0.4s;
+    background: #ffc9c9;
+    border-color: #ff8787;
+    box-shadow: 0 7px 0 #fa5252;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 32px;
+    padding: 26px 20px;
+    box-shadow: 0 10px 0 rgba(45, 30, 74, 0.14);
+    border: 5px solid #fff;
+  }
+
+  .big {
+    font-size: 76px;
+    margin-bottom: 8px;
+    animation: bounce 1.8s infinite ease-in-out;
+  }
+
+  .task {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.5;
+    margin: 10px 0 20px;
+    color: #3b2a5a;
+  }
+
+  .btn {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 32px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 22px;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 7px 0 var(--accent-dark);
+    cursor: pointer;
+    transition: transform 0.12s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 3px 0 var(--accent-dark);
+  }
+
+  .btn-share {
+    background: #339af0;
+    box-shadow: 0 7px 0 #1c7ed6;
+    font-size: 18px;
+    padding: 12px 24px;
+    margin-top: 12px;
+  }
+  .btn-share:active {
+    box-shadow: 0 3px 0 #1c7ed6;
+  }
+
+  .hide { display: none !important; }
+
+  .fx {
+    position: fixed;
+    pointer-events: none;
+    font-size: 34px;
+    animation: fly 1.5s ease-out forwards;
+    z-index: 99;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.6); }
+    60% { transform: scale(1.18); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  @keyframes fly {
+    0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-280px) scale(1.3) rotate(360deg); opacity: 0; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+
+<div class="app">
+  <div class="header-box">
+    <h1>🎨 وصّل المهنة باللبس</h1>
+  </div>
+
+  <!-- شاشة البداية -->
+  <div id="start" class="card">
+    <div class="big">👨‍🚒 ➜ ⛑️</div>
+    <p class="task">أهلاً يا بطل! 🌟<br>اضغط على صاحب المهنة، ثم اضغط على لبسه المناسب!</p>
+    <button class="btn" onclick="startGame()">يلا نلعب ▶</button>
+  </div>
+
+  <!-- شاشة اللعب -->
+  <div id="game" class="hide" style="display:flex; flex-direction:column; gap:12px;">
+    <div class="bar">
+      <div class="badge-score">⭐ النجوم: <span id="score">0</span></div>
+      <div class="badge-left" id="left">باقي 5</div>
+    </div>
+    <div class="msg" id="msg">اختر صاحب مهنة 👆</div>
+    <div class="cols">
+      <div class="col" id="cp"></div>
+      <div class="col" id="cc"></div>
+    </div>
+  </div>
+
+  <!-- شاشة النهاية -->
+  <div id="end" class="card hide">
+    <div class="big">🏆🎉</div>
+    <p class="task">أنت بطل رائع!<br>جمعت <b id="final" style="color:#ff595e; font-size:28px;"></b> نجوم ذهبية ⭐</p>
+    <div style="display:flex; flex-direction:column; align-items:center;">
+      <button class="btn" onclick="startGame()">العب مرة ثانية 🔁</button>
+      <button class="btn btn-share" onclick="shareGame()">شارك اللعبة مع أصدقائك 🔗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var ALL = [
+  ['طبيب', '👨‍⚕️', '🥼', 'معطف أبيض'],
+  ['رجل إطفاء', '👨‍🚒', '⛑️', 'خوذة الإطفاء'],
+  ['طباخ', '👨‍🍳', '🎩', 'قبعة الطباخ'],
+  ['مزارع', '👨‍🌾', '👒', 'قبعة قش'],
+  ['رائد فضاء', '🧑‍🚀', '🥽', 'نظارة الفضاء'],
+  ['شرطي', '👮', '🧢', 'قبعة الشرطي'],
+  ['طيار', '🧑‍✈️', '🕶️', 'نظارة الطيار'],
+  ['معلمة', '👩‍🏫', '📚', 'كتب وحقيبة'],
+  ['رسّام', '🧑‍🎨', '🎨', 'لوحة ألوان'],
+  ['مهندس', '👷', '🦺', 'سترة الأمان']
+];
+
+var sel = null, score = 0, left = 0;
+
+function $(i) { return document.getElementById(i); }
+
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function playTone(freqs, dur) {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    freqs.forEach(function(f, idx) {
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = f;
+      o.connect(g);
+      g.connect(ctx.destination);
+      var start = ctx.currentTime + idx * 0.09;
+      g.gain.setValueAtTime(0.18, start);
+      g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+      o.start(start);
+      o.stop(start + dur);
+    });
+  } catch (e) {}
+}
+
+function confetti(list) {
+  for (var i = 0; i < 16; i++) {
+    var s = document.createElement('div');
+    s.className = 'fx';
+    s.textContent = list[i % list.length];
+    s.style.left = (8 + Math.random() * 84) + '%';
+    s.style.top = (55 + Math.random() * 30) + '%';
+    s.style.animationDelay = (Math.random() * 0.35) + 's';
+    document.body.appendChild(s);
+    setTimeout(function(el) { el.remove(); }.bind(null, s), 1900);
+  }
+}
+
+function mk(parent, html, id, type) {
+  var b = document.createElement('button');
+  b.className = 'c';
+  b.innerHTML = html;
+  b.dataset.id = id;
+  b.dataset.t = type;
+  b.onclick = function() { tap(b); };
+  parent.appendChild(b);
+}
+
+function startGame() {
+  playTone([523, 659], 0.15);
+  $('start').classList.add('hide');
+  $('end').classList.add('hide');
+  $('game').classList.remove('hide');
+
+  var set = shuffle(ALL.slice()).slice(0, 5);
+  score = 0;
+  left = 5;
+  sel = null;
+
+  $('score').textContent = 0;
+  $('left').textContent = 'باقي ' + left;
+  $('msg').textContent = 'اختر صاحب مهنة 👆';
+
+  var cp = $('cp'), cc = $('cc');
+  cp.innerHTML = '<div class="col-title prof">المهنة 👷</div>';
+  cc.innerHTML = '<div class="col-title cloth">اللبس 👕</div>';
+
+  shuffle(set.slice()).forEach(function(p) {
+    mk(cp, p[1] + '<small>' + p[0] + '</small>', p[0], 'p');
+  });
+  shuffle(set.slice()).forEach(function(p) {
+    mk(cc, p[2] + '<small>' + p[3] + '</small>', p[0], 'c');
+  });
+}
+
+function tap(b) {
+  if (!sel) {
+    playTone([480], 0.08);
+    sel = b;
+    b.classList.add('sel');
+    $('msg').textContent = b.dataset.t === 'p' ? 'الحين اختر لبسه 👈' : 'الحين اختر صاحب المهنة 👉';
+    return;
+  }
+  if (sel === b) {
+    playTone([380], 0.08);
+    b.classList.remove('sel');
+    sel = null;
+    $('msg').textContent = 'اختر صاحب مهنة 👆';
+    return;
+  }
+  if (sel.dataset.t === b.dataset.t) {
+    playTone([480], 0.08);
+    sel.classList.remove('sel');
+    sel = b;
+    b.classList.add('sel');
+    return;
+  }
+  if (sel.dataset.id === b.dataset.id) {
+    sel.classList.remove('sel');
+    sel.classList.add('done');
+    b.classList.add('done');
+    sel = null;
+    score++;
+    left--;
+    $('score').textContent = score;
+    $('left').textContent = 'باقي ' + left;
+    var cheers = ['ممتاز يا بطل! 👏', 'برافو عليك! ⭐', 'أحسنت! رائع 🎉', 'ذكي جداً! 🌟'];
+    $('msg').textContent = cheers[Math.floor(Math.random() * cheers.length)];
+    playTone([587, 784, 987], 0.2);
+    confetti(['⭐', '✨', '🎉', '🎈']);
+
+    if (left === 0) {
+      setTimeout(function() {
+        playTone([523, 659, 784, 1046], 0.35);
+        confetti(['🎈', '🏆', '🎉', '⭐', '🎊']);
+        $('game').classList.add('hide');
+        $('end').classList.remove('hide');
+        $('final').textContent = score;
+      }, 1100);
+    }
+  } else {
+    var s = sel;
+    sel = null;
+    s.classList.remove('sel');
+    s.classList.add('bad');
+    b.classList.add('bad');
+    playTone([250, 190], 0.22);
+    $('msg').textContent = 'حاول مرة ثانية 💪';
+    setTimeout(function() {
+      s.classList.remove('bad');
+      b.classList.remove('bad');
+    }, 450);
+  }
+}
+
+function shareGame() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'لعبة وصّل المهنة باللبس',
+      text: 'تعال العب معي لعبة وصّل المهنة باللبس الممتعة للأطفال! 🎮⭐',
+      url: window.location.href
+    }).catch(function(){});
+  } else {
+    alert('انسخ رابط الصفحة من الأعلى وأرسله للأطفال! 🔗');
+  }
+}
+</script>
+</body>
+</html>
